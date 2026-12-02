@@ -5,7 +5,8 @@
     "ru",
     "fr",
     "uk",
-    "de"
+    "de",
+    "es"
   ],
   "groups": [
     [
@@ -13,42 +14,48 @@
       "Линейная алгебра",
       "Algèbre linéaire",
       "Лінійна алгебра",
-      "Lineare Algebra"
+      "Lineare Algebra",
+      "Álgebra lineal"
     ],
     [
       "Nonlinear equations",
       "Нелинейные уравнения",
       "Équations non linéaires",
       "Нелінійні рівняння",
-      "Nichtlineare Gleichungen"
+      "Nichtlineare Gleichungen",
+      "Ecuaciones no lineales"
     ],
     [
       "Eigenvalues",
       "Собственные значения",
       "Valeurs propres",
       "Власні значення",
-      "Eigenwerte"
+      "Eigenwerte",
+      "Valores propios"
     ],
     [
       "Interpolation",
       "Интерполяция",
       "Interpolation",
       "Інтерполяція",
-      "Interpolation"
+      "Interpolation",
+      "Interpolación"
     ],
     [
       "Numerical integration",
       "Численное интегрирование",
       "Intégration numérique",
       "Чисельне інтегрування",
-      "Numerische Integration"
+      "Numerische Integration",
+      "Integración numérica"
     ],
     [
       "Differential equations",
       "Дифференциальные уравнения",
       "Équations différentielles",
       "Диференціальні рівняння",
-      "Differentialgleichungen"
+      "Differentialgleichungen",
+      "Ecuaciones diferenciales"
     ]
   ],
   "catalog": [
@@ -61,14 +68,16 @@
         "Метод Гаусса",
         "Méthode de Gauss",
         "Метод Гауса",
-        "Gauß-Verfahren"
+        "Gauß-Verfahren",
+        "Eliminación de Gauss"
       ],
       [
         "Solve linear systems using Gauss–Jordan row operations, partial pivoting and residual checks.",
         "Решайте системы линейных уравнений методом Гаусса — Жордана с выбором главного элемента и проверкой невязки.",
         "Résolvez des systèmes linéaires par Gauss-Jordan avec pivot partiel et vérification du résidu.",
         "Розв’язуйте системи лінійних рівнянь методом Гауса — Жордана з вибором провідного елемента та перевіркою нев’язки.",
-        "Lineare Gleichungssysteme mit Gauß-Jordan, partieller Pivotisierung und Residuenprüfung lösen."
+        "Lineare Gleichungssysteme mit Gauß-Jordan, partieller Pivotisierung und Residuenprüfung lösen.",
+        "Resuelve sistemas de ecuaciones lineales mediante operaciones de Gauss-Jordan, pivoteo parcial y comprobación del residuo."
       ],
       "4x₁ + x₂ = 6; 2x₁ + 3x₂ = 8 → x₁ = 1, x₂ = 2"
     ],
@@ -81,14 +90,16 @@
         "Метод Якоби",
         "Méthode de Jacobi",
         "Метод Якобі",
-        "Jacobi-Verfahren"
+        "Jacobi-Verfahren",
+        "Método de Jacobi"
       ],
       [
-        "Solve linear equations by Jacobi iteration with diagonal dominance diagnostics and convergence graphs.",
+        "Solve systems of linear equations with the Jacobi method. See each iteration, diagonal dominance checks, residuals and convergence graphs.",
         "Решайте системы методом Якоби с проверкой диагонального преобладания и графиком сходимости.",
         "Résolvez des systèmes par Jacobi avec diagnostic de dominance diagonale et courbe de convergence.",
         "Розв’язуйте системи методом Якобі з перевіркою діагональної переваги та графіком збіжності.",
-        "Gleichungssysteme mit Jacobi, Diagonaldominanzprüfung und Konvergenzdiagrammen lösen."
+        "Gleichungssysteme mit Jacobi, Diagonaldominanzprüfung und Konvergenzdiagrammen lösen.",
+        "Resuelve sistemas de ecuaciones lineales paso a paso con el método de Jacobi, comprobación de dominancia diagonal y gráfica de convergencia."
       ],
       "4x₁ + x₂ = 6; 2x₁ + 3x₂ = 8; x⁽⁰⁾ = (0, 0) → x ≈ (1, 2)"
     ],
@@ -101,14 +112,16 @@
         "Метод Гаусса — Зейделя",
         "Méthode de Gauss-Seidel",
         "Метод Гауса — Зейделя",
-        "Gauß-Seidel-Verfahren"
+        "Gauß-Seidel-Verfahren",
+        "Método de Gauss-Seidel"
       ],
       [
         "Explore sequential updates, convergence conditions and residual history for linear systems.",
         "Изучайте последовательные обновления, условия сходимости и историю невязки при решении линейных систем.",
         "Explorez les mises à jour successives, les conditions de convergence et l’historique des résidus.",
         "Досліджуйте послідовні оновлення, умови збіжності та історію нев’язки лінійних систем.",
-        "Sequenzielle Aktualisierungen, Konvergenzbedingungen und Residuenverlauf untersuchen."
+        "Sequenzielle Aktualisierungen, Konvergenzbedingungen und Residuenverlauf untersuchen.",
+        "Explora las actualizaciones sucesivas, las condiciones de convergencia y el historial del residuo de sistemas lineales."
       ],
       "4x₁ + x₂ = 6; 2x₁ + 3x₂ = 8; x⁽⁰⁾ = (0, 0) → x⁽¹⁾ = (1.5, 5/3) → x ≈ (1, 2)"
     ],
@@ -121,14 +134,16 @@
         "Определитель матрицы",
         "Déterminant de matrice",
         "Визначник матриці",
-        "Matrixdeterminante"
+        "Matrixdeterminante",
+        "Determinante de una matriz"
       ],
       [
         "Calculate a square matrix determinant with pivot products, row swaps and geometric area scaling.",
         "Вычисляйте определитель квадратной матрицы с учётом перестановок строк и геометрического масштаба площади.",
         "Calculez le déterminant d’une matrice carrée avec pivots, échanges de lignes et interprétation géométrique.",
         "Обчислюйте визначник квадратної матриці з перестановками рядків та геометричним масштабуванням площі.",
-        "Determinante einer quadratischen Matrix mit Pivotprodukten, Zeilentausch und Flächenskalierung berechnen."
+        "Determinante einer quadratischen Matrix mit Pivotprodukten, Zeilentausch und Flächenskalierung berechnen.",
+        "Calcula el determinante de una matriz cuadrada mediante pivotes, intercambios de filas e interpretación geométrica de la escala de área."
       ],
       "A = [[4, 1], [2, 3]] → det(A) = 4 · 3 − 1 · 2 = 10"
     ],
@@ -141,14 +156,16 @@
         "Обратная матрица",
         "Matrice inverse",
         "Обернена матриця",
-        "Inverse Matrix"
+        "Inverse Matrix",
+        "Matriz inversa"
       ],
       [
         "Find a matrix inverse using Gauss–Jordan elimination, inspect intermediate matrices and numerical rank.",
         "Находите обратную матрицу методом Гаусса — Жордана, изучайте промежуточные матрицы и численный ранг.",
         "Calculez une matrice inverse par Gauss-Jordan, examinez les matrices intermédiaires et le rang numérique.",
         "Знаходьте обернену матрицю методом Гауса — Жордана, переглядайте проміжні матриці та чисельний ранг.",
-        "Inverse Matrix mit Gauß-Jordan berechnen, Zwischenmatrizen und numerischen Rang prüfen."
+        "Inverse Matrix mit Gauß-Jordan berechnen, Zwischenmatrizen und numerischen Rang prüfen.",
+        "Calcula la matriz inversa mediante eliminación de Gauss-Jordan y examina las matrices intermedias y el rango numérico."
       ],
       "A = [[4, 1], [2, 3]] → A⁻¹ = (1/10)[[3, −1], [−2, 4]]"
     ],
@@ -161,14 +178,16 @@
         "Метод Ньютона",
         "Méthode de Newton",
         "Метод Ньютона",
-        "Newton-Verfahren"
+        "Newton-Verfahren",
+        "Método de Newton-Raphson"
       ],
       [
         "Find roots of nonlinear equations with optional derivatives, tangent diagrams and convergence diagnostics.",
         "Находите корни нелинейных уравнений с заданной или численной производной, касательными и диагностикой сходимости.",
         "Trouvez les racines d’équations non linéaires avec dérivée facultative, tangentes et diagnostic de convergence.",
         "Знаходьте корені нелінійних рівнянь із заданою або чисельною похідною, дотичними та діагностикою збіжності.",
-        "Nullstellen nichtlinearer Gleichungen mit optionaler Ableitung, Tangenten und Konvergenzdiagnostik finden."
+        "Nullstellen nichtlinearer Gleichungen mit optionaler Ableitung, Tangenten und Konvergenzdiagnostik finden.",
+        "Encuentra raíces de ecuaciones no lineales con derivada opcional, gráficas de tangentes y diagnóstico de convergencia."
       ],
       "f(x) = x² − 2; x₀ = 1 → x₁ = 1.5 → x₂ ≈ 1.416667 → x ≈ 1.414214"
     ],
@@ -181,14 +200,16 @@
         "Метод простых итераций",
         "Itération du point fixe",
         "Метод простої ітерації",
-        "Fixpunktiteration"
+        "Fixpunktiteration",
+        "Iteración de punto fijo"
       ],
       [
         "Solve x = g(x) with successive approximations, cobweb diagrams and local derivative diagnostics.",
         "Решайте x = g(x) последовательными приближениями с диаграммой Кобвеба и оценкой локальной производной.",
         "Résolvez x = g(x) par approximations successives, diagrammes en toile d’araignée et dérivée locale.",
         "Розв’язуйте x = g(x) послідовними наближеннями з діаграмою Кобвеба та оцінкою локальної похідної.",
-        "x = g(x) mit sukzessiven Näherungen, Spinnwebdiagrammen und lokaler Ableitungsdiagnostik lösen."
+        "x = g(x) mit sukzessiven Näherungen, Spinnwebdiagrammen und lokaler Ableitungsdiagnostik lösen.",
+        "Resuelve x = g(x) mediante aproximaciones sucesivas, diagramas de telaraña y diagnóstico de la derivada local."
       ],
       "g(x) = cos(x); x₀ = 0.5 → x₁ ≈ 0.877583 → x ≈ 0.739085"
     ],
@@ -201,14 +222,16 @@
         "Метод Крылова (Арнольди–QR)",
         "Méthode de Krylov (Arnoldi–QR)",
         "Метод Крилова (Арнольді–QR)",
-        "Krylow-Verfahren (Arnoldi–QR)"
+        "Krylow-Verfahren (Arnoldi–QR)",
+        "Método de Krylov (Arnoldi–QR)"
       ],
       [
         "Compute characteristic polynomials, real and complex eigenvalues and verified eigenvectors using Krylov subspaces and shifted QR.",
         "Вычисляйте характеристические полиномы, действительные и комплексные собственные значения и векторы через подпространства Крылова и QR со сдвигом.",
         "Calculez les polynômes caractéristiques, valeurs propres réelles et complexes et vecteurs propres par sous-espaces de Krylov et QR décalé.",
         "Обчислюйте характеристичні поліноми, дійсні й комплексні власні значення та вектори через підпростори Крилова й QR зі зсувом.",
-        "Charakteristische Polynome, reelle und komplexe Eigenwerte sowie geprüfte Eigenvektoren mit Krylow-Unterräumen und verschobenem QR berechnen."
+        "Charakteristische Polynome, reelle und komplexe Eigenwerte sowie geprüfte Eigenvektoren mit Krylow-Unterräumen und verschobenem QR berechnen.",
+        "Calcula polinomios característicos, valores propios reales y complejos y vectores propios verificados mediante subespacios de Krylov y QR con desplazamiento."
       ],
       "A = [[4, 1], [2, 3]] → P(λ) = λ² − 7λ + 10 → λ₁ = 2, λ₂ = 5"
     ],
@@ -221,14 +244,16 @@
         "Интерполяция Лагранжа",
         "Interpolation de Lagrange",
         "Інтерполяція Лагранжа",
-        "Lagrange-Interpolation"
+        "Lagrange-Interpolation",
+        "Interpolación de Lagrange"
       ],
       [
-        "Study polynomial interpolation with distinct nodes, basis polynomials, step-by-step calculations and extrapolation diagnostics.",
+        "Find the Lagrange interpolation polynomial from data points, with basis polynomials, worked examples, graphs and step-by-step evaluation.",
         "Изучайте полиномиальную интерполяцию по различным узлам, базисные полиномы, ход вычислений и диагностику экстраполяции.",
         "Étudiez l’interpolation polynomiale, les nœuds distincts, les polynômes de base et le diagnostic d’extrapolation.",
         "Вивчайте поліноміальну інтерполяцію, різні вузли, базисні поліноми, хід обчислень та діагностику екстраполяції.",
-        "Polynominterpolation mit verschiedenen Knoten, Basispolynomen, Rechenschritten und Extrapolationshinweisen untersuchen."
+        "Polynominterpolation mit verschiedenen Knoten, Basispolynomen, Rechenschritten und Extrapolationshinweisen untersuchen.",
+        "Calcula el polinomio de Lagrange a partir de nodos distintos, con polinomios base, pasos de cálculo y diagnóstico de extrapolación."
       ],
       "(0, 0), (1, 1), (2, 4) → L(x) = x² → L(1.5) = 2.25"
     ],
@@ -241,14 +266,16 @@
         "Метод трапеций",
         "Méthode des trapèzes",
         "Метод трапецій",
-        "Trapezregel"
+        "Trapezregel",
+        "Regla del trapecio"
       ],
       [
         "Approximate definite integrals with composite trapezoids, grid refinement and Runge error estimates.",
         "Приближённо вычисляйте определённые интегралы составной формулой трапеций с уточнением сетки и оценкой Рунге.",
         "Approchez les intégrales définies par trapèzes composites, raffinement de grille et estimation de Runge.",
         "Наближено обчислюйте визначені інтеграли складеною формулою трапецій з уточненням сітки й оцінкою Рунге.",
-        "Bestimmte Integrale mit zusammengesetzter Trapezregel, Gitterverfeinerung und Runge-Fehlerschätzung annähern."
+        "Bestimmte Integrale mit zusammengesetzter Trapezregel, Gitterverfeinerung und Runge-Fehlerschätzung annähern.",
+        "Aproxima integrales definidas con la regla compuesta del trapecio, refinamiento de malla y estimación de error de Runge."
       ],
       "∫₀¹ x² dx; n = 4 → I₄ = 0.34375; I = 1/3"
     ],
@@ -261,14 +288,16 @@
         "Метод Симпсона",
         "Méthode de Simpson",
         "Метод Сімпсона",
-        "Simpsonregel"
+        "Simpsonregel",
+        "Regla de Simpson"
       ],
       [
         "Approximate definite integrals with parabolic interpolation, even subintervals, grid refinement and error estimates.",
         "Вычисляйте определённые интегралы по формуле Симпсона с чётным числом разбиений, уточнением сетки и оценкой погрешности.",
         "Approchez les intégrales définies par interpolation parabolique, subdivisions paires, raffinement et estimation d’erreur.",
         "Обчислюйте визначені інтеграли за формулою Сімпсона з парною кількістю підінтервалів, уточненням сітки й оцінкою похибки.",
-        "Bestimmte Integrale mit Parabelinterpolation, gerader Teilintervallzahl, Gitterverfeinerung und Fehlerschätzung annähern."
+        "Bestimmte Integrale mit Parabelinterpolation, gerader Teilintervallzahl, Gitterverfeinerung und Fehlerschätzung annähern.",
+        "Aproxima integrales definidas mediante interpolación parabólica, subintervalos pares, refinamiento de malla y estimaciones de error."
       ],
       "∫₀¹ x² dx; n = 4 → I₄ = 1/3"
     ],
@@ -281,14 +310,16 @@
         "Метод прогонки (алгоритм Томаса)",
         "Méthode de Thomas",
         "Метод прогонки (алгоритм Томаса)",
-        "Thomas-Algorithmus"
+        "Thomas-Algorithmus",
+        "Método de barrido (algoritmo de Thomas)"
       ],
       [
-        "Solve linear second-order boundary-value problems with finite differences, Robin conditions and tridiagonal sweep tables.",
+        "Apply the Thomas algorithm to tridiagonal systems from finite-difference boundary-value problems. See forward sweep, back substitution and residuals.",
         "Решайте линейные краевые задачи второго порядка конечными разностями с условиями Робина и таблицами прогонки.",
         "Résolvez des problèmes aux limites linéaires du second ordre par différences finies, conditions de Robin et balayage tridiagonal.",
         "Розв’язуйте лінійні крайові задачі другого порядку скінченними різницями з умовами Робіна та таблицями прогонки.",
-        "Lineare Randwertprobleme zweiter Ordnung mit finiten Differenzen, Robin-Randbedingungen und tridiagonaler Elimination lösen."
+        "Lineare Randwertprobleme zweiter Ordnung mit finiten Differenzen, Robin-Randbedingungen und tridiagonaler Elimination lösen.",
+        "Resuelve problemas lineales de frontera de segundo orden mediante diferencias finitas, condiciones de Robin y tablas de eliminación tridiagonal."
       ],
       "y″ = −2; y(0) = y(1) = 0 → y(x) = x(1 − x)"
     ]
@@ -299,98 +330,112 @@
       "Численные методы",
       "Méthodes numériques",
       "Чисельні методи",
-      "Numerische Methoden"
+      "Numerische Methoden",
+      "Métodos numéricos"
     ],
     "homeDesc": [
       "Interactive numerical methods calculators with step-by-step solutions, applicability checks and mathematical visualizations.",
       "Интерактивные калькуляторы численных методов с пошаговыми решениями, проверкой применимости и математической визуализацией.",
       "Calculateurs de méthodes numériques avec solutions détaillées, vérification des conditions et visualisations mathématiques.",
       "Інтерактивні калькулятори чисельних методів із покроковими розв’язаннями, перевіркою застосовності та математичними візуалізаціями.",
-      "Interaktive Rechner für numerische Methoden mit Rechenschritten, Anwendbarkeitsprüfung und mathematischen Visualisierungen."
+      "Interaktive Rechner für numerische Methoden mit Rechenschritten, Anwendbarkeitsprüfung und mathematischen Visualisierungen.",
+      "Calculadoras interactivas de métodos numéricos con soluciones paso a paso, comprobaciones de aplicabilidad y visualizaciones matemáticas."
     ],
     "titleSuffix": [
       "calculator with steps",
       "— калькулятор с решением",
       "— calculateur avec étapes",
       "— калькулятор із розв’язанням",
-      "– Rechner mit Lösungsweg"
+      "– Rechner mit Lösungsweg",
+      "— calculadora paso a paso"
     ],
     "all": [
       "All methods",
       "Все методы",
       "Toutes les méthodes",
       "Усі методи",
-      "Alle Methoden"
+      "Alle Methoden",
+      "Todos los métodos"
     ],
     "example": [
       "Worked example",
       "Пример решения",
       "Exemple résolu",
       "Приклад розв’язання",
-      "Rechenbeispiel"
+      "Rechenbeispiel",
+      "Ejemplo resuelto"
     ],
     "related": [
       "Related methods",
       "Связанные методы",
       "Méthodes associées",
       "Пов’язані методи",
-      "Verwandte Methoden"
+      "Verwandte Methoden",
+      "Métodos relacionados"
     ],
     "languages": [
       "Languages",
       "Языки",
       "Langues",
       "Мови",
-      "Sprachen"
+      "Sprachen",
+      "Idiomas"
     ],
     "calculator": [
       "Calculator",
       "Калькулятор",
       "Calculateur",
       "Калькулятор",
-      "Rechner"
+      "Rechner",
+      "Calculadora"
     ],
     "noscript": [
       "Enable JavaScript to use the interactive calculator. Theory and examples are available below.",
       "Включите JavaScript для интерактивных вычислений. Теория и примеры доступны ниже.",
       "Activez JavaScript pour utiliser le calculateur. La théorie et les exemples restent disponibles.",
       "Увімкніть JavaScript для інтерактивних обчислень. Теорія та приклади доступні нижче.",
-      "JavaScript für interaktive Berechnungen aktivieren. Theorie und Beispiele bleiben verfügbar."
+      "JavaScript für interaktive Berechnungen aktivieren. Theorie und Beispiele bleiben verfügbar.",
+      "Activa JavaScript para usar la calculadora interactiva. La teoría y los ejemplos están disponibles a continuación."
     ],
     "special": [
       "Explore the dedicated interactive interpolation tool.",
       "Открыть отдельный интерактивный инструмент интерполяции.",
       "Explorer l’outil interactif dédié à l’interpolation.",
       "Відкрити окремий інтерактивний інструмент інтерполяції.",
-      "Das eigenständige interaktive Interpolationswerkzeug öffnen."
+      "Das eigenständige interaktive Interpolationswerkzeug öffnen.",
+      "Explora la herramienta interactiva de interpolación dedicada."
     ],
     "steps": [
       "Calculation steps",
       "Шаги вычисления",
       "Étapes de calcul",
       "Кроки обчислення",
-      "Rechenschritte"
+      "Rechenschritte",
+      "Pasos de cálculo"
     ],
     "pitfalls": [
       "Accuracy and common pitfalls",
       "Точность и типичные ошибки",
       "Précision et erreurs fréquentes",
       "Точність і типові помилки",
-      "Genauigkeit und typische Fehler"
+      "Genauigkeit und typische Fehler",
+      "Precisión y errores frecuentes"
     ],
     "references": [
       "Recommended reading",
       "Рекомендуемая литература",
       "Lectures recommandées",
       "Рекомендована література",
-      "Weiterführende Literatur"
+      "Weiterführende Literatur",
+      "Lecturas recomendadas"
     ],
     "implementation": [
       "Implementation note",
       "Особенность реализации",
       "Note d’implémentation",
       "Особливість реалізації",
-      "Implementierungshinweis"
+      "Implementierungshinweis",
+      "Nota de implementación"
     ]
   },
   "formulas": {
@@ -488,84 +533,96 @@
       "Малая невязка не гарантирует точное решение при плохой обусловленности; сравнивайте обратную погрешность и число обусловленности.",
       "Un petit résidu ne garantit pas une solution précise si la matrice est mal conditionnée ; examinez l’erreur rétrograde et le conditionnement.",
       "Мала нев’язка не гарантує точності за поганої обумовленості; порівнюйте зворотну похибку та число обумовленості.",
-      "Ein kleines Residuum garantiert bei schlechter Kondition keine genaue Lösung; Rückwärtsfehler und Konditionszahl prüfen."
+      "Ein kleines Residuum garantiert bei schlechter Kondition keine genaue Lösung; Rückwärtsfehler und Konditionszahl prüfen.",
+      "Un residuo pequeño no garantiza una solución precisa si la matriz está mal condicionada; compara el error hacia atrás y la estimación del número de condición."
     ],
     "jacobi": [
       "Simultaneous updates use only the previous iterate. Relative residual and relative step are stopping diagnostics, not forward-error guarantees.",
       "Одновременное обновление использует только предыдущее приближение. Относительная невязка и шаг — критерии остановки, а не гарантия точности.",
       "Les mises à jour simultanées utilisent uniquement l’itération précédente. Résidu et pas relatifs ne garantissent pas l’erreur directe.",
       "Одночасне оновлення використовує лише попереднє наближення. Відносна нев’язка й крок не гарантують прямої похибки.",
-      "Simultane Updates verwenden nur den vorherigen Iterierten. Relatives Residuum und Schritt sind keine Vorwärtsfehlergarantie."
+      "Simultane Updates verwenden nur den vorherigen Iterierten. Relatives Residuum und Schritt sind keine Vorwärtsfehlergarantie.",
+      "Las actualizaciones simultáneas solo usan la aproximación anterior. El residuo relativo y el paso relativo son criterios de parada, no garantías del error hacia adelante."
     ],
     "seidel": [
       "Use newly computed components immediately. Changing the equation order can change convergence behavior.",
       "Новые компоненты используются сразу. Перестановка уравнений может изменить сходимость.",
       "Utilisez immédiatement les nouvelles composantes. L’ordre des équations peut modifier la convergence.",
       "Нові компоненти використовуються одразу. Перестановка рівнянь може змінити збіжність.",
-      "Neue Komponenten sofort verwenden. Die Gleichungsreihenfolge kann die Konvergenz verändern."
+      "Neue Komponenten sofort verwenden. Die Gleichungsreihenfolge kann die Konvergenz verändern.",
+      "Usa inmediatamente las componentes recién calculadas. Cambiar el orden de las ecuaciones puede modificar la convergencia."
     ],
     "det": [
       "A tiny determinant is not the same as zero. The scaled calculation preserves representable small values; numerical rank remains a separate diagnosis.",
       "Малый определитель не равен нулю. Масштабирование сохраняет представимые малые значения; численный ранг проверяется отдельно.",
       "Un petit déterminant n’est pas nul. La mise à l’échelle préserve les petites valeurs représentables ; le rang est diagnostiqué séparément.",
       "Малий визначник не дорівнює нулю. Масштабування зберігає представні малі значення; ранг перевіряється окремо.",
-      "Eine kleine Determinante ist nicht null. Skalierung erhält darstellbare kleine Werte; der Rang wird separat geprüft."
+      "Eine kleine Determinante ist nicht null. Skalierung erhält darstellbare kleine Werte; der Rang wird separat geprüft.",
+      "Un determinante muy pequeño no es necesariamente cero. El cálculo escalado conserva los valores pequeños representables; el rango numérico se diagnostica por separado."
     ],
     "inverse": [
       "Check AA⁻¹ − I and conditioning. A small verification residual alone does not certify forward accuracy.",
       "Проверяйте AA⁻¹ − I и обусловленность. Малая невязка проверки сама по себе не гарантирует прямую точность.",
       "Vérifiez AA⁻¹ − I et le conditionnement. Un petit résidu seul ne certifie pas la précision directe.",
       "Перевіряйте AA⁻¹ − I та обумовленість. Мала нев’язка сама по собі не гарантує прямої точності.",
-      "AA⁻¹ − I und Kondition prüfen. Ein kleines Prüfresiduum allein garantiert keine Vorwärtsgenauigkeit."
+      "AA⁻¹ − I und Kondition prüfen. Ein kleines Prüfresiduum allein garantiert keine Vorwärtsgenauigkeit.",
+      "Comprueba AA⁻¹ − I y el condicionamiento. Un residuo de verificación pequeño por sí solo no certifica la precisión hacia adelante."
     ],
     "newton": [
       "A poor starting point, multiple root or near-zero derivative may slow or prevent convergence. The local linearized error is only an indicator.",
       "Неудачное начальное приближение, кратный корень или почти нулевая производная могут замедлить или нарушить сходимость. Локальная оценка ошибки лишь ориентир.",
       "Un mauvais point initial, une racine multiple ou une dérivée presque nulle peut freiner ou empêcher la convergence. L’erreur locale est indicative.",
       "Невдале початкове наближення, кратний корінь або майже нульова похідна можуть завадити збіжності. Локальна оцінка лише орієнтир.",
-      "Schlechter Startwert, mehrfache Nullstelle oder fast verschwindende Ableitung können Konvergenz verhindern. Lokaler Fehler ist nur ein Indikator."
+      "Schlechter Startwert, mehrfache Nullstelle oder fast verschwindende Ableitung können Konvergenz verhindern. Lokaler Fehler ist nur ein Indikator.",
+      "Una mala aproximación inicial, una raíz múltiple o una derivada casi nula pueden ralentizar o impedir la convergencia. El error local linealizado es solo un indicador."
     ],
     "fixed": [
       "A rigorous error bound needs a known uniform contraction constant q < 1 on an invariant interval. A derivative at one point is not enough.",
       "Строгая граница ошибки требует известной равномерной константы сжатия q < 1 на инвариантном интервале. Производной в одной точке недостаточно.",
       "Une borne rigoureuse exige une constante uniforme q < 1 sur un intervalle invariant. Une dérivée ponctuelle ne suffit pas.",
       "Строга межа похибки потребує відомої рівномірної константи стиску q < 1 на інваріантному інтервалі. Однієї похідної недостатньо.",
-      "Eine strenge Fehlerschranke erfordert eine uniforme Kontraktionskonstante q < 1 auf einem invarianten Intervall. Eine punktuelle Ableitung reicht nicht."
+      "Eine strenge Fehlerschranke erfordert eine uniforme Kontraktionskonstante q < 1 auf einem invarianten Intervall. Eine punktuelle Ableitung reicht nicht.",
+      "Una cota rigurosa de error requiere una constante uniforme de contracción conocida q < 1 en un intervalo invariante. La derivada en un solo punto no basta."
     ],
     "krylov": [
       "The worked example uses the classical cyclic Krylov relation. The calculator instead builds an orthonormal Krylov basis and applies QR; close eigenvalues remain sensitive.",
       "Пример использует классическое циклическое соотношение Крылова. Калькулятор строит ортонормированный базис и применяет QR; близкие значения чувствительны к округлению.",
       "L’exemple utilise la relation cyclique classique de Krylov. Le calculateur construit une base orthonormée et applique QR ; les valeurs proches restent sensibles.",
       "Приклад використовує класичне циклічне співвідношення Крилова. Калькулятор будує ортонормований базис і застосовує QR; близькі значення чутливі.",
-      "Das Beispiel nutzt die klassische zyklische Krylow-Relation. Der Rechner bildet eine orthonormale Basis und nutzt QR; nahe Eigenwerte bleiben empfindlich."
+      "Das Beispiel nutzt die klassische zyklische Krylow-Relation. Der Rechner bildet eine orthonormale Basis und nutzt QR; nahe Eigenwerte bleiben empfindlich.",
+      "El ejemplo resuelto usa la relación cíclica clásica de Krylov. La calculadora construye una base ortonormal de Krylov y aplica QR; los valores propios cercanos siguen siendo sensibles."
     ],
     "lagrange": [
       "Barycentric evaluation is preferable to expanded coefficients, especially for large or close nodes. It does not eliminate high-degree oscillations or unreliable extrapolation.",
       "Барицентрическая форма предпочтительнее развёрнутых коэффициентов, особенно для больших или близких узлов. Она не устраняет осцилляции высокой степени и ненадёжную экстраполяцию.",
       "La forme barycentrique est préférable aux coefficients développés, surtout pour des nœuds grands ou proches. Elle n’élimine ni les oscillations ni l’extrapolation incertaine.",
       "Барицентрична форма краща за розгорнуті коефіцієнти, особливо для великих чи близьких вузлів. Вона не усуває осциляцій та ненадійної екстраполяції.",
-      "Baryzentrische Auswertung ist bei großen oder nahen Knoten vorzuziehen. Sie beseitigt weder Oszillationen noch unsichere Extrapolation."
+      "Baryzentrische Auswertung ist bei großen oder nahen Knoten vorzuziehen. Sie beseitigt weder Oszillationen noch unsichere Extrapolation.",
+      "La evaluación baricéntrica es preferible a los coeficientes desarrollados, especialmente para nodos grandes o cercanos. No elimina las oscilaciones de grado alto ni la extrapolación poco fiable."
     ],
     "trap": [
       "For f ∈ C²[a,b], the composite rule has an error bound (b−a)h² max|f″|/12. Runge estimates and independent grids do not prove this derivative bound.",
       "Для f ∈ C²[a,b] граница погрешности составной формулы — (b−a)h² max|f″|/12. Оценка Рунге и независимые сетки не доказывают границу производной.",
       "Pour f ∈ C²[a,b], une borne est (b−a)h² max|f″|/12. Runge et grilles indépendantes ne prouvent pas cette borne de dérivée.",
       "Для f ∈ C²[a,b] межа похибки — (b−a)h² max|f″|/12. Оцінка Рунге й незалежні сітки не доводять межу похідної.",
-      "Für f ∈ C²[a,b] gilt die Schranke (b−a)h² max|f″|/12. Runge und unabhängige Gitter beweisen die Ableitungsschranke nicht."
+      "Für f ∈ C²[a,b] gilt die Schranke (b−a)h² max|f″|/12. Runge und unabhängige Gitter beweisen die Ableitungsschranke nicht.",
+      "Para f ∈ C²[a,b], el error de la regla compuesta está acotado por (b−a)h² max|f″|/12. Las estimaciones de Runge y las mallas independientes no demuestran esta cota basada en la derivada."
     ],
     "simpson": [
       "For f ∈ C⁴[a,b] and even n, the error is bounded by (b−a)h⁴ max|f⁽⁴⁾|/180. Cubic polynomials are integrated exactly in exact arithmetic.",
       "Для f ∈ C⁴[a,b] и чётного n погрешность ограничена (b−a)h⁴ max|f⁽⁴⁾|/180. Кубические полиномы интегрируются точно в точной арифметике.",
       "Pour f ∈ C⁴[a,b] et n pair, l’erreur est bornée par (b−a)h⁴ max|f⁽⁴⁾|/180. Les polynômes cubiques sont intégrés exactement en arithmétique exacte.",
       "Для f ∈ C⁴[a,b] та парного n похибка обмежена (b−a)h⁴ max|f⁽⁴⁾|/180. Кубічні поліноми інтегруються точно в точній арифметиці.",
-      "Für f ∈ C⁴[a,b] und gerades n gilt (b−a)h⁴ max|f⁽⁴⁾|/180. Kubische Polynome werden in exakter Arithmetik exakt integriert."
+      "Für f ∈ C⁴[a,b] und gerades n gilt (b−a)h⁴ max|f⁽⁴⁾|/180. Kubische Polynome werden in exakter Arithmetik exakt integriert.",
+      "Para f ∈ C⁴[a,b] y n par, el error está acotado por (b−a)h⁴ max|f⁽⁴⁾|/180. Los polinomios cúbicos se integran exactamente en aritmética exacta."
     ],
     "sweep": [
       "A zero sweep pivot can occur even for a solvable boundary-value problem. Discrete residuals and mesh differences measure different aspects of accuracy.",
       "Нулевой ведущий элемент прогонки возможен даже у разрешимой краевой задачи. Дискретная невязка и разность сеток измеряют разные аспекты точности.",
       "Un pivot nul peut apparaître même pour un problème aux limites résoluble. Résidus discrets et différences de maillage mesurent des aspects différents.",
       "Нульовий провідний елемент можливий навіть у розв’язній крайовій задачі. Дискретні нев’язки та різниці сіток вимірюють різні аспекти точності.",
-      "Ein Nullpivot kann auch bei lösbaren Randwertproblemen auftreten. Diskrete Residuen und Gitterdifferenzen messen verschiedene Genauigkeitsaspekte."
+      "Ein Nullpivot kann auch bei lösbaren Randwertproblemen auftreten. Diskrete Residuen und Gitterdifferenzen messen verschiedene Genauigkeitsaspekte.",
+      "Puede aparecer un pivote nulo incluso en un problema de frontera resoluble. Los residuos discretos y las diferencias entre mallas miden aspectos distintos de la precisión."
     ]
   },
   "references": [
@@ -581,5 +638,57 @@
       "L. N. Trefethen, D. Bau III — Numerical Linear Algebra (1997)",
       "https://people.maths.ox.ac.uk/trefethen/text.html"
     ]
-  ]
+  ],
+  "seoContent": {
+    "jacobi": {
+      "en": [
+        "What is the Jacobi method?",
+        "The Jacobi method is an iterative algorithm for solving a linear system Ax = b. Each new component is computed using only the values from the previous iteration. Unlike a Jacobian matrix, which contains partial derivatives, Jacobi iteration solves linear equations.",
+        "How to solve a system step by step",
+        "Enter the coefficient matrix A, right-hand vector b, starting vector (optional) and tolerance. Check applicability, then solve to inspect the iteration table, relative residual and convergence graph. Strict row diagonal dominance guarantees convergence, but systems without it can also converge.",
+        "Jacobi vs. Gauss–Seidel",
+        "Jacobi updates all components from the previous iteration; Gauss–Seidel immediately uses newly calculated components. Compare both methods on the same system and initial vector to see how their convergence differs."
+      ],
+      "es": [
+        "¿Qué es el método de Jacobi?",
+        "El método de Jacobi es un algoritmo iterativo para resolver un sistema lineal Ax = b. Cada componente nueva se calcula usando únicamente los valores de la iteración anterior. A diferencia de una matriz jacobiana, que contiene derivadas parciales, la iteración de Jacobi resuelve ecuaciones lineales.",
+        "Cómo resolver un sistema paso a paso",
+        "Introduce la matriz de coeficientes A, el vector de términos independientes b, el vector inicial (opcional) y la tolerancia. Comprueba la aplicabilidad y resuelve para examinar la tabla de iteraciones, el residuo relativo y la gráfica de convergencia. La dominancia diagonal estricta por filas garantiza la convergencia, pero otros sistemas también pueden converger.",
+        "Jacobi frente a Gauss-Seidel",
+        "Jacobi actualiza todas las componentes a partir de la iteración anterior; Gauss-Seidel usa inmediatamente las componentes recién calculadas. Compara ambos métodos con el mismo sistema y vector inicial para ver sus diferencias de convergencia."
+      ]
+    },
+    "lagrange": {
+      "en": [
+        "What is a Lagrange interpolation polynomial?",
+        "The Lagrange polynomial is the unique polynomial of degree at most n − 1 passing through n points with distinct x coordinates. Each basis polynomial equals one at its own node and zero at every other node, so the weighted sum reproduces the given y values.",
+        "How to calculate the Lagrange polynomial",
+        "Enter the x and y coordinates and the evaluation point. Inspect the basis polynomials, expanded coefficients when representable, interpolating graph and calculated value. For example, the points (0, 0), (1, 1) and (2, 4) produce L(x) = x² and L(1.5) = 2.25.",
+        "Interpolation versus extrapolation",
+        "Interpolation evaluates the polynomial within the node interval. Extrapolation evaluates outside it and may be unreliable, even if the polynomial fits every node exactly."
+      ],
+      "es": [
+        "¿Qué es el polinomio de interpolación de Lagrange?",
+        "El polinomio de Lagrange es el único polinomio de grado como máximo n − 1 que pasa por n puntos con coordenadas x distintas. Cada polinomio base vale uno en su propio nodo y cero en todos los demás, por lo que la suma ponderada reproduce los valores de y.",
+        "Cómo calcular el polinomio de Lagrange",
+        "Introduce las coordenadas x e y y el punto de evaluación. Examina los polinomios base, los coeficientes desarrollados cuando sean representables, la gráfica interpolante y el valor calculado. Por ejemplo, los puntos (0, 0), (1, 1) y (2, 4) producen L(x) = x² y L(1.5) = 2.25.",
+        "Interpolación frente a extrapolación",
+        "La interpolación evalúa el polinomio dentro del intervalo de los nodos. La extrapolación lo evalúa fuera del intervalo y puede ser poco fiable, aunque el polinomio ajuste todos los nodos exactamente."
+      ]
+    },
+    "sweep": {
+      "en": [
+        "What is the Thomas algorithm?",
+        "The Thomas algorithm, also called the tridiagonal matrix algorithm or sweep method, is a specialized form of Gaussian elimination for tridiagonal systems. It eliminates the lower diagonal in a forward sweep and obtains the solution by back substitution. When its pivots are nonzero, the algorithm uses a number of operations proportional to the system size.",
+        "How this calculator uses the sweep method",
+        "This calculator discretizes a second-order linear boundary-value problem using finite differences, then solves the resulting tridiagonal system. Enter the differential equation, interval, boundary conditions and grid size; inspect the sweep table, solution nodes and discrete residuals. It does not accept an arbitrary tridiagonal matrix directly."
+      ],
+      "es": [
+        "¿Qué es el algoritmo de Thomas?",
+        "El algoritmo de Thomas, también llamado algoritmo de matriz tridiagonal o método de barrido, es una forma especializada de eliminación de Gauss para sistemas tridiagonales. Elimina la diagonal inferior mediante un barrido hacia adelante y obtiene la solución por sustitución hacia atrás. Cuando sus pivotes son no nulos, el número de operaciones es proporcional al tamaño del sistema.",
+        "Cómo usa esta calculadora el método de barrido",
+        "Esta calculadora discretiza un problema lineal de frontera de segundo orden mediante diferencias finitas y resuelve el sistema tridiagonal resultante. Introduce la ecuación diferencial, el intervalo, las condiciones de frontera y el tamaño de malla; examina la tabla de eliminación, los nodos de solución y los residuos discretos. No admite directamente una matriz tridiagonal arbitraria."
+      ]
+    }
+  }
 }
