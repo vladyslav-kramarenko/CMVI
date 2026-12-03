@@ -11,3 +11,5 @@ test("formal symbolic without a point",()=>{const r=S("x,y","x*y","");assert.equ
 test("domain and cusp handling",()=>{for(const [f,p,error] of [["abs(x)","0","nondifferentiable"],["ln(x)","0","domain"],["sqrt(x)","0","nondifferentiable"],["1/x","0","domain"],["(-2)^x","2","nondifferentiable"]])assert.throws(()=>S("x",f,p),new RegExp(error))});
 test("reject executable syntax and invalid variables",()=>{for(const [v,f,p] of [["x","alert(x)","1"],["x","2x","1"],["x","x;window.location","1"],["x,x","x","1"],["x","x","Infinity"]])assert.throws(()=>S(v,f,p))});
 test("trigonometric and hyperbolic chain rules",()=>{const r=S("x","asin(x)+acos(x)+atan(x)+sinh(x)+cosh(x)+tanh(x)","0.25");assert.ok(r.maxSymbolicDiscrepancy<1e-12);assert.ok(r.maxFiniteDiscrepancy<1e-6)});
+
+test("determinant with disparate row scales",()=>{near(J.matrixInfo([[1e308,0],[0,1e-308]]).determinant,1,1e-12);const m=J.matrixInfo([[1e200,0],[0,1e200]]);assert.ok(m.determinantLog&&m.determinant===null);assert.equal(J.matrixInfo([[0,0],[0,2]]).determinant,0)});
