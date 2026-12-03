@@ -1193,6 +1193,22 @@
       "Введіть одну скінченну координату для кожної змінної.",
       "Eine endliche Koordinate je Variable eingeben.",
       "Introduce una coordenada finita por variable."
+    ],
+    "symbolicUnavailable": [
+      "Some symbolic derivatives could not be evaluated in floating-point arithmetic; automatic derivatives are reported separately.",
+      "Некоторые символьные производные не удалось вычислить в арифметике с плавающей точкой; автоматические производные показаны отдельно.",
+      "Certaines dérivées symboliques ne sont pas évaluables en arithmétique flottante ; les dérivées automatiques sont affichées séparément.",
+      "Деякі символьні похідні не вдалося обчислити в арифметиці з рухомою комою; автоматичні похідні наведено окремо.",
+      "Einige symbolische Ableitungen konnten in Gleitkommaarithmetik nicht ausgewertet werden; automatische Ableitungen werden separat angezeigt.",
+      "Algunas derivadas simbólicas no pudieron evaluarse en punto flotante; las derivadas automáticas se muestran por separado."
+    ],
+    "finiteStep": [
+      "Finite-difference steps used",
+      "Использованные шаги конечных разностей",
+      "Pas de différences finies utilisés",
+      "Використані кроки скінченних різниць",
+      "Verwendete Differenzenschritte",
+      "Pasos de diferencias finitas utilizados"
     ]
   }
 }

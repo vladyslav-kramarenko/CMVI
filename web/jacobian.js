@@ -25,10 +25,10 @@ function constant(a){return a.k==="n"||(a.k==="b"&&constant(a.a)&&constant(a.b))
 function fvalue(f,x){if((f==="ln"||f==="log")&&x<=0||f==="sqrt"&&x<0||(f==="asin"||f==="acos")&&Math.abs(x)>1)fail("domain");if(f==="tan"&&Math.abs(Math.cos(x))<8*Number.EPSILON)fail("domain");return finite((f==="ln"||f==="log"?Math.log:Math[f])(x))}
 function powerValue(a,b){if(a===0&&b<=0||a<0&&!Number.isInteger(b))fail("domain");return finite(a**b)}
 function value(a,p){switch(a.k){case "n":return a.v;case "v":return finite(p[a.v]);case "f":return fvalue(a.v,value(a.a,p));case "b":{const x=value(a.a,p),y=value(a.b,p);if(a.v==="/"){if(y===0)fail("domain");return finite(x/y)}if(a.v==="^")return powerValue(x,y);return finite(a.v==="+"?x+y:a.v==="-"?x-y:x*y)}default:fail("syntax")}}
-function slope(f,x){switch(f){case "sin":return Math.cos(x);case "cos":return -Math.sin(x);case "tan":return 1/Math.cos(x)**2;case "exp":return Math.exp(x);case "ln":case "log":return 1/x;case "sqrt":if(x===0)fail("nondifferentiable");return 1/(2*Math.sqrt(x));case "abs":if(x===0)fail("nondifferentiable");return Math.sign(x);case "sinh":return Math.cosh(x);case "cosh":return Math.sinh(x);case "tanh":return 1/Math.cosh(x)**2;case "asin":case "acos":if(Math.abs(x)===1)fail("nondifferentiable");return (f==="asin"?1:-1)/Math.sqrt(1-x*x);case "atan":return 1/(1+x*x);default:fail("syntax")}}
+function slope(f,x){switch(f){case "sin":return Math.cos(x);case "cos":return -Math.sin(x);case "tan":return 1/Math.cos(x)**2;case "exp":return Math.exp(x);case "ln":case "log":return 1/x;case "sqrt":if(x===0)fail("nondifferentiable");return 1/(2*Math.sqrt(x));case "abs":if(x===0)fail("nondifferentiable");return Math.sign(x);case "sinh":return Math.cosh(x);case "cosh":return Math.sinh(x);case "tanh":{const q=Math.exp(-2*Math.abs(x));return 4*q/(1+q)**2}case "asin":case "acos":if(Math.abs(x)===1)fail("nondifferentiable");return (f==="asin"?1:-1)/Math.sqrt(1-x*x);case "atan":{const q=Math.abs(x);if(q>1){const r=1/q;return r*r/(1+r*r)}return 1/(1+x*x)}default:fail("syntax")}}
 function symbolicSlope(f,a){switch(f){case "sin":return C("cos",a);case "cos":return neg(C("sin",a));case "tan":return div(N(1),pow(C("cos",a),N(2)));case "exp":return C("exp",a);case "ln":case "log":return div(N(1),a);case "sqrt":return div(N(1),mul(N(2),C("sqrt",a)));case "abs":return div(a,C("abs",a));case "sinh":return C("cosh",a);case "cosh":return C("sinh",a);case "tanh":return div(N(1),pow(C("cosh",a),N(2)));case "asin":case "acos":return div(N(f==="asin"?1:-1),C("sqrt",sub(N(1),pow(a,N(2)))));case "atan":return div(N(1),add(N(1),pow(a,N(2))));default:fail("syntax")}}
 function derivative(a,x,rules){if(!depends(a,x)){rules.add("constant");return N(0)}if(a.k==="v"){rules.add("variable");return N(1)}const u=a.a,du=derivative(u,x,rules);if(a.k==="f"){rules.add("chain");return mul(symbolicSlope(a.v,u),du)}const v=a.b,dv=derivative(v,x,rules);switch(a.v){case "+":case "-":rules.add("sum");return a.v==="+"?add(du,dv):sub(du,dv);case "*":rules.add("product");return add(mul(du,v),mul(u,dv));case "/":rules.add("quotient");return div(sub(mul(du,v),mul(u,dv)),pow(v,N(2)));case "^":rules.add("power");if(constant(v)){const k=value(v,{});return k===0?N(0):k===1?du:mul(mul(N(k),pow(u,N(k-1))),du)}rules.add("logPower");return mul(pow(u,v),add(mul(dv,C("ln",u)),div(mul(v,du),u)));default:fail("syntax")}}
-function format(a){if(a.k==="n")return String(a.v);if(a.k==="v")return a.v;if(a.k==="f")return a.v+"("+format(a.a)+")";return "("+format(a.a)+" "+a.v+" "+format(a.b)+")"}
+function format(a){const parts=[];let length=0;function emit(t){length+=t.length;if(length>12000)fail("complexity");parts.push(t)}function walk(x){if(x.k==="n"||x.k==="v"){emit(String(x.v));return}if(x.k==="f"){emit(x.v+"(");walk(x.a);emit(")");return}emit("(");walk(x.a);emit(" "+x.v+" ");walk(x.b);emit(")")}walk(a);return parts.join("")}
 function dual(a,p,vars){const zero=()=>vars.map(()=>0);if(a.k==="n")return {v:a.v,d:zero()};if(a.k==="v")return {v:p[a.v],d:vars.map(x=>+(x===a.v))};let u=dual(a.a,p,vars);
  if(a.k==="f"){const v=fvalue(a.v,u.v);if(constant(a.a))return {v,d:zero()};const s=finite(slope(a.v,u.v));return {v,d:u.d.map(d=>finite(s*d))}}
  const w=dual(a.b,p,vars),x=u.v,y=w.v;let v,d;
@@ -41,6 +41,7 @@ function matrixInfo(A){const m=A.length,n=A[0].length;const scale=Math.max(...A.
  return {rank,determinant,determinantLog,rankTolerance:tol,rankScale:scale}
 }
 function solve(input){
+ if(String(input.variables??"").length>256||String(input.functions??"").length>4096||String(input.point??"").length>256)fail("complexity");
  const vars=String(input.variables??"").trim().split(/[\s,]+/),expressions=String(input.functions??"").split(/\r?\n|;/).map(s=>s.trim()).filter(Boolean);
  if(vars.length<1||vars.length>8||new Set(vars).size!==vars.length||vars.some(x=>!/^[A-Za-z][A-Za-z0-9_]{0,15}$/.test(x)||funcs.has(x)||x==="pi"||x==="e"))fail("variables");
  if(expressions.length<1||expressions.length>8)fail("functions");
@@ -50,11 +51,20 @@ function solve(input){
  const raw=String(input.point??"").trim();if(!raw)return result;
  const parts=raw.split(/[\s,]+/);if(parts.length!==vars.length||parts.some(s=>!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)||!Number.isFinite(Number(s))))fail("point");
  const numbers=parts.map(Number),point=Object.fromEntries(vars.map((x,i)=>[x,numbers[i]]));
- const automatic=ast.map(a=>dual(a,point,vars));result.point=numbers;result.values=automatic.map(a=>a.v);result.automatic=automatic.map(a=>a.d);result.evaluated=derivatives.map(row=>row.map(d=>value(d,point)));
- const warnings=new Set();result.finiteDifference=ast.map((a,i)=>vars.map((x,j)=>{let h=Math.cbrt(Number.EPSILON)*Math.max(1,Math.abs(point[x]));let lo=point[x]-h,hi=point[x]+h;try{if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo===point[x]||hi===point[x])throw Error();let f0=automatic[i].v,f1=value(a,{...point,[x]:lo}),f2=value(a,{...point,[x]:hi});let central=finite((f2-f1)/(hi-lo)),left=finite((f0-f1)/(point[x]-lo)),right=finite((f2-f0)/(hi-point[x]));if(Math.abs(left-right)>0.001*Math.max(1,Math.abs(left),Math.abs(right)))warnings.add("oneSided");return central}catch{warnings.add("finiteUnavailable");return null}}));
- result.maxSymbolicDiscrepancy=0;result.maxFiniteDiscrepancy=null;
- for(let i=0;i<ast.length;i++)for(let j=0;j<vars.length;j++){const d=result.automatic[i][j],s=result.evaluated[i][j],f=result.finiteDifference[i][j];const err=(a,b)=>Math.abs(a-b)/Math.max(1,Math.abs(a),Math.abs(b));result.maxSymbolicDiscrepancy=Math.max(result.maxSymbolicDiscrepancy,err(d,s));if(f!==null)result.maxFiniteDiscrepancy=Math.max(result.maxFiniteDiscrepancy??0,err(d,f))}
- if(result.maxSymbolicDiscrepancy>1e-9)warnings.add("symbolicDisagreement");if(result.maxFiniteDiscrepancy!==null&&result.maxFiniteDiscrepancy>1e-4)warnings.add("finiteDisagreement");
+ const automatic=ast.map(a=>dual(a,point,vars));result.point=numbers;result.values=automatic.map(a=>a.v);result.automatic=automatic.map(a=>a.d);const warnings=new Set();result.evaluated=derivatives.map(row=>row.map(d=>{try{return value(d,point)}catch(e){if(!["range","domain"].includes(e.message))throw e;warnings.add("symbolicUnavailable");return null}}));
+ const err=(a,b)=>{const scale=Math.max(1,Math.abs(a),Math.abs(b));return Math.abs(a/scale-b/scale)};
+ function central(a,x,f0){let h=Math.cbrt(Number.EPSILON)*Math.max(1,Math.abs(point[x])),prev=null,best=null,bestError=Infinity,first=null;
+  for(let k=0;k<18;k++,h/=4){const lo=point[x]-h,hi=point[x]+h;if(lo===point[x]||hi===point[x])break;
+   try{if(!Number.isFinite(lo)||!Number.isFinite(hi))continue;const f1=value(a,{...point,[x]:lo}),f2=value(a,{...point,[x]:hi}),left=finite((f0-f1)/(point[x]-lo)),right=finite((f2-f0)/(hi-point[x])),v=finite((f2-f1)/(hi-lo)),sample={v,h,left,right};if(!first)first=sample;
+    if(prev){const change=err(v,prev.v);if(change<bestError){bestError=change;best=sample}if(change<=1e-7)break;if(change>bestError*8&&bestError<1e-4)break}prev=sample;
+   }catch(e){if(!["domain","range"].includes(e.message))throw e;prev=null}
+  }
+  const chosen=best||first;if(!chosen){warnings.add("finiteUnavailable");return {v:null,h:null}}if(err(chosen.left,chosen.right)>0.001)warnings.add("oneSided");return chosen
+ }
+ const samples=ast.map((a,i)=>vars.map(x=>central(a,x,automatic[i].v)));result.finiteDifference=samples.map(row=>row.map(c=>c.v));result.finiteDifferenceStep=samples.map(row=>row.map(c=>c.h));
+ result.maxSymbolicDiscrepancy=null;result.maxFiniteDiscrepancy=null;
+ for(let i=0;i<ast.length;i++)for(let j=0;j<vars.length;j++){const d=result.automatic[i][j],s=result.evaluated[i][j],f=result.finiteDifference[i][j];if(s!==null)result.maxSymbolicDiscrepancy=Math.max(result.maxSymbolicDiscrepancy??0,err(d,s));if(f!==null)result.maxFiniteDiscrepancy=Math.max(result.maxFiniteDiscrepancy??0,err(d,f))}
+ if(result.maxSymbolicDiscrepancy!==null&&result.maxSymbolicDiscrepancy>1e-9)warnings.add("symbolicDisagreement");if(result.maxFiniteDiscrepancy!==null&&result.maxFiniteDiscrepancy>1e-4)warnings.add("finiteDisagreement");
  Object.assign(result,matrixInfo(result.automatic));result.warnings=[...warnings];return result
 }
 return {parse,value,derivative,dual,format,solve,matrixInfo};
