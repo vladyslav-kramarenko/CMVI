@@ -5,77 +5,88 @@
       "Решённые примеры",
       "Exemples résolus",
       "Розв’язані приклади",
-      "Rechenbeispiele"
+      "Rechenbeispiele",
+      "Ejemplos resueltos"
     ],
     "basic": [
       "Basic",
       "Базовый",
       "Débutant",
       "Базовий",
-      "Grundlagen"
+      "Grundlagen",
+      "Básico"
     ],
     "academic": [
       "Academic",
       "Академический",
       "Universitaire",
       "Академічний",
-      "Hochschule"
+      "Hochschule",
+      "Académico"
     ],
     "advanced": [
       "Advanced",
       "Продвинутый",
       "Avancé",
       "Поглиблений",
-      "Fortgeschritten"
+      "Fortgeschritten",
+      "Avanzado"
     ],
     "chooseExample": [
       "Choose an example",
       "Выберите пример",
       "Choisir un exemple",
       "Виберіть приклад",
-      "Beispiel wählen"
+      "Beispiel wählen",
+      "Elige un ejemplo"
     ],
     "loadExample": [
       "Load example",
       "Загрузить пример",
       "Charger l’exemple",
       "Завантажити приклад",
-      "Beispiel laden"
+      "Beispiel laden",
+      "Cargar ejemplo"
     ],
     "expected": [
       "Expected result",
       "Эталонный результат",
       "Résultat attendu",
       "Еталонний результат",
-      "Erwartetes Ergebnis"
+      "Erwartetes Ergebnis",
+      "Resultado esperado"
     ],
     "exampleHelp": [
       "Load the problem, then select Solve to view the steps. Some advanced examples intentionally fail or do not converge.",
       "Загрузите задачу и нажмите «Решить», чтобы увидеть шаги. Некоторые продвинутые примеры намеренно не решаются этим методом или не сходятся.",
       "Chargez le problème, puis lancez le calcul. Certains exemples avancés échouent ou divergent volontairement.",
       "Завантажте задачу й натисніть «Розв’язати», щоб побачити кроки. Деякі поглиблені приклади навмисно не розв’язуються цим методом або розбігаються.",
-      "Beispiel laden und berechnen, um die Schritte zu sehen. Einige fortgeschrittene Beispiele scheitern oder divergieren absichtlich."
+      "Beispiel laden und berechnen, um die Schritte zu sehen. Einige fortgeschrittene Beispiele scheitern oder divergieren absichtlich.",
+      "Carga el problema y selecciona Resolver para ver los pasos. Algunos ejemplos avanzados fallan o no convergen intencionadamente."
     ],
     "source": [
       "Source",
       "Источник",
       "Source",
       "Джерело",
-      "Quelle"
+      "Quelle",
+      "Fuente"
     ],
     "custom": [
       "Original exercise",
       "Авторская задача",
       "Exercice original",
       "Авторська задача",
-      "Eigene Aufgabe"
+      "Eigene Aufgabe",
+      "Ejercicio original"
     ],
     "loaded": [
       "Example loaded. Select Solve.",
       "Пример загружен. Нажмите «Решить».",
       "Exemple chargé. Lancez le calcul.",
       "Приклад завантажено. Натисніть «Розв’язати».",
-      "Beispiel geladen. Jetzt berechnen."
+      "Beispiel geladen. Jetzt berechnen.",
+      "Ejemplo cargado. Selecciona Resolver."
     ]
   },
   "notes": {
@@ -84,105 +95,120 @@
       "В источнике значения округлены; сравнивайте с указанным допуском.",
       "Les valeurs sources sont arrondies ; respecter la tolérance.",
       "Значення джерела округлено; порівнюйте з указаним допуском.",
-      "Quellwerte sind gerundet; angegebene Toleranz beachten."
+      "Quellwerte sind gerundet; angegebene Toleranz beachten.",
+      "Los valores de la fuente están redondeados; compáralos con la tolerancia indicada."
     ],
     "krylov": [
       "The source uses the characteristic equation. CMVI uses Arnoldi–QR and the monic polynomial det(λI − A).",
       "Источник использует характеристическое уравнение. CMVI применяет Арнольди–QR и полином det(λI − A).",
       "La source utilise l’équation caractéristique ; CMVI utilise Arnoldi–QR et det(λI − A).",
       "Джерело використовує характеристичне рівняння; CMVI застосовує Арнольді–QR і det(λI − A).",
-      "Die Quelle nutzt die charakteristische Gleichung; CMVI nutzt Arnoldi–QR und det(λI − A)."
+      "Die Quelle nutzt die charakteristische Gleichung; CMVI nutzt Arnoldi–QR und det(λI − A).",
+      "La fuente usa la ecuación característica. CMVI usa Arnoldi–QR y el polinomio mónico det(λI − A)."
     ],
     "delft": [
       "The problem is from TU Delft; reference node values were independently computed for this discretization.",
       "Задача из TU Delft; эталонные значения узлов независимо вычислены для этой дискретизации.",
       "Problème de TU Delft ; valeurs nodales de référence calculées indépendamment.",
       "Задача з TU Delft; еталонні вузлові значення незалежно обчислені для цієї дискретизації.",
-      "Aufgabe der TU Delft; Referenzknotenwerte unabhängig für diese Diskretisierung berechnet."
+      "Aufgabe der TU Delft; Referenzknotenwerte unabhängig für diese Diskretisierung berechnet.",
+      "El problema procede de TU Delft; los valores de referencia de los nodos se calcularon de forma independiente para esta discretización."
     ],
     "inconsistent": [
       "Expected: no unique solution; applicability checks should reject this inconsistent system.",
       "Ожидается отказ: система несовместна, единственного решения нет.",
       "Rejet attendu : système incompatible, aucune solution unique.",
       "Очікується відмова: система несумісна, єдиного розв’язку немає.",
-      "Erwartete Ablehnung: inkonsistentes System, keine eindeutige Lösung."
+      "Erwartete Ablehnung: inkonsistentes System, keine eindeutige Lösung.",
+      "Resultado esperado: no hay solución única; las comprobaciones de aplicabilidad deben rechazar este sistema incompatible."
     ],
     "scaled": [
       "Absolute residual alone can give false convergence; relative diagnostics avoid that in this example.",
       "Абсолютная невязка может дать ложную сходимость; здесь помогают относительные критерии.",
       "Le résidu absolu seul peut indiquer une fausse convergence ; les critères relatifs l’évitent ici.",
       "Абсолютна нев’язка може дати хибну збіжність; тут допомагають відносні критерії.",
-      "Absolutes Residuum allein kann falsche Konvergenz melden; relative Kriterien vermeiden dies hier."
+      "Absolutes Residuum allein kann falsche Konvergenz melden; relative Kriterien vermeiden dies hier.",
+      "El residuo absoluto por sí solo puede indicar una convergencia falsa; los criterios relativos la evitan en este ejemplo."
     ],
     "divergent": [
       "Expected: iteration limit, not convergence.",
       "Ожидается достижение лимита, а не сходимость.",
       "Limite d’itérations attendue, pas de convergence.",
       "Очікується досягнення ліміту, а не збіжність.",
-      "Iterationslimit erwartet, keine Konvergenz."
+      "Iterationslimit erwartet, keine Konvergenz.",
+      "Resultado esperado: alcanzar el límite de iteraciones, no converger."
     ],
     "smallDet": [
       "A small determinant need not be zero.",
       "Малый определитель не обязательно равен нулю.",
       "Un petit déterminant n’est pas nécessairement nul.",
       "Малий визначник не обов’язково нульовий.",
-      "Eine kleine Determinante muss nicht null sein."
+      "Eine kleine Determinante muss nicht null sein.",
+      "Un determinante pequeño no es necesariamente cero."
     ],
     "illConditioned": [
       "An inverse can exist despite severe ill-conditioning.",
       "Обратная матрица может существовать даже при плохой обусловленности.",
       "Une inverse peut exister malgré un mauvais conditionnement.",
       "Обернена матриця може існувати попри погану обумовленість.",
-      "Eine Inverse kann trotz schlechter Kondition existieren."
+      "Eine Inverse kann trotz schlechter Kondition existieren.",
+      "Puede existir una inversa incluso con mal condicionamiento grave."
     ],
     "zeroDerivative": [
       "Expected: derivative is zero; a Newton step is unavailable.",
       "Ожидается остановка: производная нулевая, шаг Ньютона невозможен.",
       "Arrêt attendu : dérivée nulle, pas de Newton impossible.",
       "Очікується зупинка: похідна нульова, крок Ньютона неможливий.",
-      "Erwarteter Abbruch: Ableitung null, Newton-Schritt unmöglich."
+      "Erwarteter Abbruch: Ableitung null, Newton-Schritt unmöglich.",
+      "Resultado esperado: derivada nula; el paso de Newton no está disponible."
     ],
     "cycling": [
       "Expected: a two-cycle, not convergence.",
       "Ожидается цикл длины два, а не сходимость.",
       "Cycle de période deux attendu, pas de convergence.",
       "Очікується цикл довжини два, а не збіжність.",
-      "Zweierzyklus erwartet, keine Konvergenz."
+      "Zweierzyklus erwartet, keine Konvergenz.",
+      "Resultado esperado: ciclo de periodo dos, no convergencia."
     ],
     "closeEigen": [
       "Distinct eigenvalues must not be merged merely due to rounding.",
       "Различные собственные значения нельзя объединять только из-за округления.",
       "Ne pas fusionner des valeurs propres distinctes par simple arrondi.",
       "Різні власні значення не можна об’єднувати лише через округлення.",
-      "Verschiedene Eigenwerte nicht allein wegen Rundung zusammenfassen."
+      "Verschiedene Eigenwerte nicht allein wegen Rundung zusammenfassen.",
+      "No deben agruparse valores propios distintos solo por redondeo."
     ],
     "extrapolate": [
       "The value is outside the node interval; extrapolation is not generally reliable.",
       "Точка вне интервала узлов; экстраполяция не всегда надёжна.",
       "Point hors de l’intervalle des nœuds ; extrapolation non garantie.",
       "Точка поза інтервалом вузлів; екстраполяція не завжди надійна.",
-      "Punkt außerhalb des Knotenintervalls; Extrapolation nicht allgemein zuverlässig."
+      "Punkt außerhalb des Knotenintervalls; Extrapolation nicht allgemein zuverlässig.",
+      "El punto está fuera del intervalo de los nodos; la extrapolación no es fiable en general."
     ],
     "alias": [
       "The initial dyadic grids alias the oscillation; the independent grid should reveal disagreement.",
       "Начальные двоичные сетки маскируют колебания; независимая сетка выявляет расхождение.",
       "Les grilles dyadiques initiales masquent l’oscillation ; la grille indépendante révèle l’écart.",
       "Початкові двійкові сітки маскують коливання; незалежна сітка виявляє розбіжність.",
-      "Anfängliche dyadische Gitter verschleiern die Schwingung; das unabhängige Gitter zeigt die Abweichung."
+      "Anfängliche dyadische Gitter verschleiern die Schwingung; das unabhängige Gitter zeigt die Abweichung.",
+      "Las mallas diádicas iniciales enmascaran la oscilación por aliasing; la malla independiente debe revelar la discrepancia."
     ],
     "quartic": [
       "Simpson is exact for cubics, not generally for quartics.",
       "Формула Симпсона точна для кубических полиномов, но не в общем случае для четвёртой степени.",
       "Simpson est exact pour les cubiques, pas en général pour le degré quatre.",
       "Формула Сімпсона точна для кубічних поліномів, але не загалом для четвертого степеня.",
-      "Simpson ist für kubische Polynome exakt, nicht allgemein für Grad vier."
+      "Simpson ist für kubische Polynome exakt, nicht allgemein für Grad vier.",
+      "Simpson es exacto para polinomios cúbicos, no en general para los de cuarto grado."
     ],
     "zeroPivot": [
       "The boundary problem is solvable but unpivoted Thomas elimination cannot proceed.",
       "Краевая задача разрешима, но прогонка без выбора ведущего элемента не может продолжаться.",
       "Le problème est résoluble, mais Thomas sans pivot ne peut continuer.",
       "Крайова задача розв’язна, але прогонка без вибору провідного елемента не може тривати.",
-      "Randwertproblem lösbar, aber Thomas ohne Pivotisierung kann nicht fortfahren."
+      "Randwertproblem lösbar, aber Thomas ohne Pivotisierung kann nicht fortfahren.",
+      "El problema de frontera es resoluble, pero la eliminación de Thomas sin pivoteo no puede continuar."
     ]
   },
   "methods": {
@@ -1490,6 +1516,220 @@
         "steps": [
           "y(x) = 1 − x → y′(0) + 2y(0) = 1",
           "d₀ = 2 − 1/h = 0"
+        ]
+      }
+    ],
+    "jacobian": [
+      {
+        "id": "basic",
+        "level": "basic",
+        "inputs": {
+          "variables": "x,y",
+          "functions": "x^2+y^2\nx*y",
+          "point": "2,3"
+        },
+        "problem": "F(x,y) = (x²+y², xy), (2,3)",
+        "answer": "J = [[4,6],[3,2]], det J = −10, rank = 2",
+        "checks": [
+          {
+            "path": "automatic",
+            "value": [
+              [
+                4,
+                6
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "tol": 1e-12
+          },
+          {
+            "path": "determinant",
+            "value": -10,
+            "tol": 1e-10
+          },
+          {
+            "path": "rank",
+            "value": 2
+          }
+        ],
+        "steps": [
+          "∂(x²+y²)/∂x = 2x; ∂(x²+y²)/∂y = 2y",
+          "∂(xy)/∂x = y; ∂(xy)/∂y = x",
+          "J(2,3) = [[4,6],[3,2]]; det J = 8 − 18 = −10"
+        ]
+      },
+      {
+        "id": "polar",
+        "level": "academic",
+        "inputs": {
+          "variables": "r,t",
+          "functions": "r*cos(t)\nr*sin(t)",
+          "point": "2,0"
+        },
+        "problem": "F(r,t) = (r cos t, r sin t), (2,0)",
+        "answer": "det J = r = 2",
+        "checks": [
+          {
+            "path": "automatic",
+            "value": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "tol": 1e-12
+          },
+          {
+            "path": "determinant",
+            "value": 2,
+            "tol": 1e-10
+          }
+        ],
+        "steps": [
+          "J = [[cos t, −r sin t],[sin t, r cos t]]",
+          "det J = r(cos² t + sin² t) = r"
+        ]
+      },
+      {
+        "id": "rectangular",
+        "level": "academic",
+        "inputs": {
+          "variables": "x,y",
+          "functions": "x+y\nx*y\nx^2",
+          "point": "1,2"
+        },
+        "problem": "F(x,y) = (x+y, xy, x²), (1,2)",
+        "answer": "J = [[1,1],[2,1],[2,0]], rank = 2",
+        "checks": [
+          {
+            "path": "automatic",
+            "value": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "tol": 1e-12
+          },
+          {
+            "path": "rank",
+            "value": 2
+          },
+          {
+            "path": "determinant",
+            "value": null
+          }
+        ],
+        "steps": [
+          "J = [[1,1],[y,x],[2x,0]]"
+        ]
+      },
+      {
+        "id": "scalar",
+        "level": "academic",
+        "inputs": {
+          "variables": "x,y,z",
+          "functions": "x*y+sin(z)",
+          "point": "1,2,0"
+        },
+        "problem": "f(x,y,z) = xy + sin z, (1,2,0)",
+        "answer": "J = [[2,1,1]]",
+        "checks": [
+          {
+            "path": "automatic",
+            "value": [
+              [
+                2,
+                1,
+                1
+              ]
+            ],
+            "tol": 1e-12
+          },
+          {
+            "path": "rank",
+            "value": 1
+          }
+        ],
+        "steps": [
+          "J = [y, x, cos z]"
+        ]
+      },
+      {
+        "id": "singular",
+        "level": "advanced",
+        "inputs": {
+          "variables": "x,y",
+          "functions": "x+y\n2*x+2*y",
+          "point": "1,1"
+        },
+        "problem": "F(x,y) = (x+y, 2x+2y), (1,1)",
+        "answer": "J = [[1,1],[2,2]], det J = 0, rank = 1",
+        "checks": [
+          {
+            "path": "rank",
+            "value": 1
+          },
+          {
+            "path": "determinant",
+            "value": 0
+          }
+        ],
+        "steps": [
+          "J = [[1,1],[2,2]]; R₂ = 2R₁"
+        ]
+      },
+      {
+        "id": "cusp",
+        "level": "advanced",
+        "inputs": {
+          "variables": "x",
+          "functions": "abs(x)",
+          "point": "0"
+        },
+        "problem": "f(x) = |x|, x = 0",
+        "answer": "f′(0) ∄",
+        "checks": [
+          {
+            "error": "nondifferentiable"
+          }
+        ],
+        "steps": [
+          "limₕ→₀₊ |h|/h = 1; limₕ→₀₋ |h|/h = −1"
+        ]
+      },
+      {
+        "id": "domain",
+        "level": "advanced",
+        "inputs": {
+          "variables": "x",
+          "functions": "ln(x)",
+          "point": "0"
+        },
+        "problem": "f(x) = ln x, x = 0",
+        "answer": "0 ∉ (0,∞)",
+        "checks": [
+          {
+            "error": "domain"
+          }
+        ],
+        "steps": [
+          "f′(x) = 1/x; x > 0"
         ]
       }
     ]
