@@ -690,5 +690,76 @@
         "Esta calculadora discretiza un problema lineal de frontera de segundo orden mediante diferencias finitas y resuelve el sistema tridiagonal resultante. Introduce la ecuación diferencial, el intervalo, las condiciones de frontera y el tamaño de malla; examina la tabla de eliminación, los nodos de solución y los residuos discretos. No admite directamente una matriz tridiagonal arbitraria."
       ]
     }
-  }
+  },
+  "relatedMethods": {
+    "gauss": [
+      "jacobi",
+      "seidel",
+      "det",
+      "inverse",
+      "sweep"
+    ],
+    "jacobi": [
+      "seidel",
+      "gauss",
+      "fixed",
+      "krylov"
+    ],
+    "seidel": [
+      "jacobi",
+      "gauss",
+      "sweep",
+      "det"
+    ],
+    "det": [
+      "inverse",
+      "gauss",
+      "krylov"
+    ],
+    "inverse": [
+      "det",
+      "gauss",
+      "krylov"
+    ],
+    "newton": [
+      "fixed",
+      "lagrange"
+    ],
+    "fixed": [
+      "newton",
+      "jacobi"
+    ],
+    "krylov": [
+      "det",
+      "gauss",
+      "inverse",
+      "jacobi"
+    ],
+    "lagrange": [
+      "trap",
+      "simpson",
+      "newton"
+    ],
+    "trap": [
+      "simpson",
+      "lagrange"
+    ],
+    "simpson": [
+      "trap",
+      "lagrange"
+    ],
+    "sweep": [
+      "gauss",
+      "seidel",
+      "jacobi"
+    ]
+  },
+  "groupIds": [
+    "linear-algebra",
+    "nonlinear-equations",
+    "eigenvalues",
+    "interpolation",
+    "numerical-integration",
+    "differential-equations"
+  ]
 }
