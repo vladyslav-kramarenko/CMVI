@@ -1518,6 +1518,220 @@
           "d₀ = 2 − 1/h = 0"
         ]
       }
+    ],
+    "jacobian": [
+      {
+        "id": "basic",
+        "level": "basic",
+        "inputs": {
+          "variables": "x,y",
+          "functions": "x^2+y^2\nx*y",
+          "point": "2,3"
+        },
+        "problem": "F(x,y) = (x²+y², xy), (2,3)",
+        "answer": "J = [[4,6],[3,2]], det J = −10, rank = 2",
+        "checks": [
+          {
+            "path": "automatic",
+            "value": [
+              [
+                4,
+                6
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "tol": 1e-12
+          },
+          {
+            "path": "determinant",
+            "value": -10,
+            "tol": 1e-10
+          },
+          {
+            "path": "rank",
+            "value": 2
+          }
+        ],
+        "steps": [
+          "∂(x²+y²)/∂x = 2x; ∂(x²+y²)/∂y = 2y",
+          "∂(xy)/∂x = y; ∂(xy)/∂y = x",
+          "J(2,3) = [[4,6],[3,2]]; det J = 8 − 18 = −10"
+        ]
+      },
+      {
+        "id": "polar",
+        "level": "academic",
+        "inputs": {
+          "variables": "r,t",
+          "functions": "r*cos(t)\nr*sin(t)",
+          "point": "2,0"
+        },
+        "problem": "F(r,t) = (r cos t, r sin t), (2,0)",
+        "answer": "det J = r = 2",
+        "checks": [
+          {
+            "path": "automatic",
+            "value": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "tol": 1e-12
+          },
+          {
+            "path": "determinant",
+            "value": 2,
+            "tol": 1e-10
+          }
+        ],
+        "steps": [
+          "J = [[cos t, −r sin t],[sin t, r cos t]]",
+          "det J = r(cos² t + sin² t) = r"
+        ]
+      },
+      {
+        "id": "rectangular",
+        "level": "academic",
+        "inputs": {
+          "variables": "x,y",
+          "functions": "x+y\nx*y\nx^2",
+          "point": "1,2"
+        },
+        "problem": "F(x,y) = (x+y, xy, x²), (1,2)",
+        "answer": "J = [[1,1],[2,1],[2,0]], rank = 2",
+        "checks": [
+          {
+            "path": "automatic",
+            "value": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "tol": 1e-12
+          },
+          {
+            "path": "rank",
+            "value": 2
+          },
+          {
+            "path": "determinant",
+            "value": null
+          }
+        ],
+        "steps": [
+          "J = [[1,1],[y,x],[2x,0]]"
+        ]
+      },
+      {
+        "id": "scalar",
+        "level": "academic",
+        "inputs": {
+          "variables": "x,y,z",
+          "functions": "x*y+sin(z)",
+          "point": "1,2,0"
+        },
+        "problem": "f(x,y,z) = xy + sin z, (1,2,0)",
+        "answer": "J = [[2,1,1]]",
+        "checks": [
+          {
+            "path": "automatic",
+            "value": [
+              [
+                2,
+                1,
+                1
+              ]
+            ],
+            "tol": 1e-12
+          },
+          {
+            "path": "rank",
+            "value": 1
+          }
+        ],
+        "steps": [
+          "J = [y, x, cos z]"
+        ]
+      },
+      {
+        "id": "singular",
+        "level": "advanced",
+        "inputs": {
+          "variables": "x,y",
+          "functions": "x+y\n2*x+2*y",
+          "point": "1,1"
+        },
+        "problem": "F(x,y) = (x+y, 2x+2y), (1,1)",
+        "answer": "J = [[1,1],[2,2]], det J = 0, rank = 1",
+        "checks": [
+          {
+            "path": "rank",
+            "value": 1
+          },
+          {
+            "path": "determinant",
+            "value": 0
+          }
+        ],
+        "steps": [
+          "J = [[1,1],[2,2]]; R₂ = 2R₁"
+        ]
+      },
+      {
+        "id": "cusp",
+        "level": "advanced",
+        "inputs": {
+          "variables": "x",
+          "functions": "abs(x)",
+          "point": "0"
+        },
+        "problem": "f(x) = |x|, x = 0",
+        "answer": "f′(0) ∄",
+        "checks": [
+          {
+            "error": "nondifferentiable"
+          }
+        ],
+        "steps": [
+          "limₕ→₀₊ |h|/h = 1; limₕ→₀₋ |h|/h = −1"
+        ]
+      },
+      {
+        "id": "domain",
+        "level": "advanced",
+        "inputs": {
+          "variables": "x",
+          "functions": "ln(x)",
+          "point": "0"
+        },
+        "problem": "f(x) = ln x, x = 0",
+        "answer": "0 ∉ (0,∞)",
+        "checks": [
+          {
+            "error": "domain"
+          }
+        ],
+        "steps": [
+          "f′(x) = 1/x; x > 0"
+        ]
+      }
     ]
   }
 }
