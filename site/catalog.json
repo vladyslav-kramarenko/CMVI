@@ -1,5 +1,10 @@
 {
   "origin": "https://numerical.kramarenko.info",
+  "pageTitles": {
+    "en": {
+      "jacobi": "Jacobi Method Explained: Formula, Step-by-Step Example & Calculator"
+    }
+  },
   "langs": [
     "en",
     "ru",
