@@ -8,6 +8,7 @@ function generateSite(config,template,app,i18n){
  const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
  const route=(l,slug="")=>"/"+(l==="en"?"":l+"/")+(slug?slug+"/":"");
  const files={},urls=[];
+ const lessonPath="/jacobi-method/step-by-step/";
  const header=template.match(/<header>.*?<\/header>/s)?.[0],layout=template.match(/<div class="layout">.*?<\/section><\/div><section id="report".*?<\/section>/s)?.[0];
  if(!header||!layout)throw Error("Template structure changed");
  const native={en:"English",ru:"Русский",fr:"Français",uk:"Українська",de:"Deutsch",es:"Español"};
@@ -16,10 +17,10 @@ function generateSite(config,template,app,i18n){
  for(const item of [null,...catalog]){
  const slug=item?.[1]||"",id=item?.[0]||"",path=url(slug),title=item?item[3][i]+" "+lab("titleSuffix")+" | CMVI":lab("home")+" | CMVI",desc=item?item[4][i]:lab("homeDesc"),h1=item?item[3][i]:lab("home");
  const alternatives=langs.map(k=>`<link rel="alternate" hreflang="${k}" href="${origin+route(k,slug)}">`).join("")+`<link rel="alternate" hreflang="x-default" href="${origin+route("en",slug)}">`;
- let head=`<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(config.pageTitles?.[l]?.[id] ?? title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${origin+path}">${alternatives}<meta property="og:type" content="website"><meta property="og:site_name" content="CMVI"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${origin+path}"><script src="/i18n.js?v=20261202-es"></script><script src="/theme.js?v=20261202-es"></script><script defer src="/analytics.js?v=20261202-es"></script><link rel="stylesheet" href="/styles.css">${id==="jacobian"?'<script src="/examples.js"></script><script defer src="/jacobian.js"></script><script defer src="/jacobian-ui.js"></script>':item?'<script src="/math.js"></script><script src="/examples.js"></script><script defer src="/app.js"></script>':""}`;
+ let head=`<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${origin+path}">${alternatives}<meta property="og:type" content="website"><meta property="og:site_name" content="CMVI"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${origin+path}"><script src="/i18n.js?v=20261202-es"></script><script src="/theme.js?v=20261202-es"></script><script defer src="/analytics.js?v=20261202-es"></script><link rel="stylesheet" href="/styles.css">${id==="jacobian"?'<script src="/examples.js"></script><script defer src="/jacobian.js"></script><script defer src="/jacobian-ui.js"></script>':item?'<script src="/math.js"></script><script src="/examples.js"></script><script defer src="/app.js"></script>':""}`;
  let hdr=header.replace("</a><div class=\"header-tools\">",`</a><a class="site-home" href="${url("")}" aria-label="${esc(lab("all"))}" title="${esc(lab("all"))}"${item?"":' aria-current="page"'}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a><div class="header-tools">`).replace(/<span id="language-current"[^>]*>.*?<\/span>/,`<span id="language-current" aria-hidden="true">${l.toUpperCase()}</span>`).replace(/<select id="language-select".*?<\/select>/s,`<select id="language-select" aria-label="${esc(tr("Language"))}">${langs.map(k=>`<option value="${k}" data-url="${route(k,slug)}"${k===l?" selected":""}>${native[k]}</option>`).join("")}</select>`);
  const nav=`<nav class="breadcrumbs" aria-label="${esc(lab("all"))}"><a href="${url("")}">${esc(lab("all"))}</a>${item?` <span aria-hidden="true">/</span> <a href="${url("")}#${config.groupIds[item[2]]}">${esc(groups[item[2]][i])}</a>`:""}</nav>`;
- let main=`${item?nav:""}<div class="intro"><small>${esc(tr("COMPUTATIONAL MATHEMATICS"))}</small><h1>${esc(h1)}</h1><p>${esc(desc)}</p></div>`;
+ let main=`${item?nav:""}<div class="intro"><small>${esc(tr("COMPUTATIONAL MATHEMATICS"))}</small><h1>${esc(h1)}</h1><p>${esc(desc)}${id==="jacobi"&&l==="en"?` <a href="${lessonPath}">See a step-by-step example</a>`:""}</p></div>`;
  if(!item){
  main+=groups.map((g,gi)=>`<section class="catalog-group" id="${config.groupIds[gi]}"><h2>${esc(g[i])}</h2><div class="catalog-grid">${catalog.filter(m=>m[2]===gi).map(m=>`<a class="method-card" href="${url(m[1])}"><h3>${esc(m[3][i])}</h3><p>${esc(m[4][i])}</p><span aria-hidden="true">↗</span></a>`).join("")}</div></section>`).join("");
  }else{
@@ -38,7 +39,21 @@ function generateSite(config,template,app,i18n){
  const html=`<!doctype html><html lang="${l}" data-site-locale="${l}"${id?` data-method="${id}"`:""}><head>${head}</head><body>${hdr}<main>${main}</main></body></html>\n`;
  files["web"+path+"index.html"]=html;urls.push({l,slug,path});
  }}
- files["web/sitemap.xml"]=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map(({path,slug})=>`<url><loc>${origin+path}</loc>${langs.map(l=>`<xhtml:link rel="alternate" hreflang="${l}" href="${origin+route(l,slug)}"/>`).join("")}<xhtml:link rel="alternate" hreflang="x-default" href="${origin+route("en",slug)}"/></url>`).join("\n")}\n</urlset>\n`;
+ const lessonTitle="Jacobi Method Explained: Formula and Step-by-Step Example";
+ const lessonHeader=header.replace(/<label class="language-control">.*?<\/label>/s,"");
+ const lessonUrl=origin+lessonPath;
+ files["web"+lessonPath+"index.html"]=`<!doctype html>
+<html lang="en" data-site-locale="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${lessonTitle}</title>
+<meta name="description" content="Work through three Jacobi iterations by hand, check the residuals, and learn why using the previous pair of values matters. Try the same equations in the calculator.">
+<link rel="canonical" href="${lessonUrl}">
+<meta property="og:type" content="article"><meta property="og:title" content="${lessonTitle}"><meta property="og:url" content="${lessonUrl}">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/jacobi-guide.css">
+<script src="/i18n.js?v=jacobi-guide"></script><script src="/theme.js?v=20261202-es"></script><script defer src="/analytics.js?v=20261202-es"></script>
+</head><body>${lessonHeader}${read("site/jacobi-guide.html")}</body></html>
+`;
+ files["web/sitemap.xml"]=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map(({path,slug})=>`<url><loc>${origin+path}</loc>${langs.map(l=>`<xhtml:link rel="alternate" hreflang="${l}" href="${origin+route(l,slug)}"/>`).join("")}<xhtml:link rel="alternate" hreflang="x-default" href="${origin+route("en",slug)}"/></url>`).join("\n")}\n<url><loc>${lessonUrl}</loc></url>\n</urlset>\n`;
  files["web/robots.txt"]=`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`;
  files["web/math.js"]="window.cmviMath = "+JSON.stringify(config.formulas)+";\n";
  files["web/examples.js"]="window.cmviExamples = "+JSON.stringify(config.exampleBank.methods)+";\n";
