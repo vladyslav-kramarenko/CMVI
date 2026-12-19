@@ -1,0 +1,61 @@
+<main class="lesson" data-static>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">All methods</a> / <a href="/jacobi-method/">Jacobi calculator</a> / Worked example</nav>
+  <article>
+    <small>LINEAR ALGEBRA &nbsp; / &nbsp; ITERATIVE METHODS</small>
+    <h1>Jacobi method, step by step</h1>
+    <p class="lead">The Jacobi method solves a system of linear equations by improving a guess one round at a time. Keep the old values on one line and write the new values on the next. <strong>Read only from the old line until the entire new line is complete.</strong></p>
+    <div class="problem">
+      <div><strong>Try this system</strong><div class="math">4x + y = 6<br>2x + 3y = 8</div></div>
+      <div>Start with <strong>(0, 0)</strong>.<br>We’ll check the answer <strong>(1, 2)</strong> by substitution.</div>
+    </div>
+    <section>
+      <h2>1. Isolate one unknown in each row</h2>
+      <p>Use the first equation to find the next x and the second to find the next y. Subtract the other term, then divide by the coefficient of the unknown you’re solving for.</p>
+      <div class="math">x<sub>k+1</sub> = (6 − y<sub>k</sub>) / 4<br>y<sub>k+1</sub> = (8 − 2x<sub>k</sub>) / 3</div>
+      <p>Here k counts completed rounds. The subscript 0 marks our starting guess.</p>
+    </section>
+    <section>
+      <h2>2. Compute both values from (0, 0)</h2>
+      <div class="math">x₁ = (6 − 0) / 4 = 3/2<br>y₁ = (8 − 2 × 0) / 3 = 8/3</div>
+      <p>Our first approximation is <strong>(3/2, 8/3)</strong>. It overshoots the solution in both coordinates. The next round will correct it.</p>
+      <details><summary>Did you get 5/3 for y₁?</summary>
+        <p>That happens if you use the new x₁ = 3/2 right away. You’ve performed a <a href="/gauss-seidel-method/">Gauss–Seidel</a> update. For Jacobi, use x₀ = 0 here and save 3/2 for the next round.</p>
+      </details>
+    </section>
+    <section>
+      <h2>3. Repeat with the entire previous pair</h2>
+      <p>Now the old values are 3/2 and 8/3. Keep the fractions exact to avoid accumulating rounding errors.</p>
+      <div class="math">x₂ = (6 − 8/3) / 4 = 5/6<br>y₂ = (8 − 2 × 3/2) / 3 = 5/3</div>
+      <p>Try the third round yourself using (5/6, 5/3).</p>
+      <details><summary>Check your third round</summary><div class="math">x₃ = (6 − 5/3) / 4 = 13/12<br>y₃ = (8 − 2 × 5/6) / 3 = 19/9</div></details>
+    </section>
+    <section>
+      <h2>4. Check how far the equations are from balance</h2>
+      <p>Insert each pair into the original equations. The residuals are 6 − (4x + y) and 8 − (2x + 3y). Track the larger absolute value so an error in one equation cannot cancel an error in the other.</p>
+      <table>
+        <caption>Jacobi iterations for the two equations above</caption>
+        <thead><tr><th scope="col">Round</th><th scope="col">x</th><th scope="col">y</th><th scope="col">Max. absolute residual</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0</th><td>0</td><td>0</td><td>8</td></tr>
+          <tr><th scope="row">1</th><td>3/2</td><td>8/3</td><td>3</td></tr>
+          <tr><th scope="row">2</th><td>5/6</td><td>5/3</td><td>4/3</td></tr>
+          <tr><th scope="row">3</th><td>13/12</td><td>19/9</td><td>1/2</td></tr>
+        </tbody>
+      </table>
+      <p>At round 3 the two residuals are −4/9 and −1/2. For an absolute tolerance of 0.01, keep going because 0.5 is still too large. Set an iteration limit as well. The calculator also reports a relative residual, which uses a different scale.</p>
+      <p>At the exact solution <strong>x = 1, y = 2</strong>, both equations balance. We get 4 × 1 + 2 = 6 and 2 × 1 + 3 × 2 = 8.</p>
+    </section>
+    <section>
+      <h2>Why does this system converge?</h2>
+      <p>Each update reverses the direction of the other variable’s error. The x error is multiplied by −2/3 when it passes to y, and the y error by −1/4 when it passes to x. Every two rounds, each error shrinks to <strong>1/6</strong> of its previous size.</p>
+      <p>A quick sufficient test is strict row diagonal dominance. In each row, the absolute diagonal entry must exceed the sum of the absolute values of all other entries. Here 4 &gt; 1 and 3 &gt; 2. If this test fails, Jacobi may still converge.</p>
+      <h3>The general Jacobi formula</h3>
+      <p>For a square system Ax = b, split A into its diagonal D and the remaining terms A − D. With no zeros on the diagonal, the update is</p>
+      <div class="math">x<sup>(k+1)</sup> = D<sup>−1</sup> [b − (A − D)x<sup>(k)</sup>]</div>
+      <p>Each row uses the same old vector. If a diagonal entry is zero, try reordering the equations to obtain a nonzero diagonal, then check convergence again.</p>
+    </section>
+    <aside><h2>Run the same example</h2><p>Basic 1 starts with the same two equations and a zero initial guess. Select Solve and compare the first three rounds with the table.</p>
+      <a class="run" href="/jacobi-method/#form">Open the example in the Jacobi calculator →</a>
+    </aside>
+  </article>
+</main>
